@@ -157,38 +157,7 @@ Every test checks a real property, not just "does it run":
 - Naive Bayes correctly returns `None` from the interpretability
   helper instead of crashing (it doesn't expose linear coefficients)
 
-## If asked in an interview
 
-- **"Why didn't you use a transformer if that was the original plan?"**
-  — Be upfront and specific: no network access to download pretrained
-  weights and no PyTorch in the build environment. Writing fine-tuning
-  code I couldn't run and verify would have broken the "every number
-  here is real" standard the rest of this portfolio holds to. A
-  transformer version is a drop-in swap of the feature-extraction step
-  once run somewhere with real internet access.
-- **"Isn't 99.8% accuracy suspiciously high?"** — Yes, worth
-  addressing directly rather than hoping it doesn't come up: this is
-  synthetic, template-generated data with category-specific opener
-  vocabulary baked in by construction, which makes the task easier
-  than real-world support tickets would be. The honest value of this
-  project is the methodology (leakage checking, fair model comparison,
-  interpretability) and the model-comparison finding, not a claim that
-  99.8% would hold on messier real text.
-- **"Why does the neural net lose to linear models here?"** — TF-IDF
-  features already make the classes close to linearly separable for
-  this vocabulary-driven task; a neural net's advantage (learning
-  nonlinear interactions) has less to exploit when the linear
-  boundary is already almost sufficient. This is a genuine,
-  well-documented limitation of neural nets on sparse bag-of-words
-  features, not a sign the MLP was configured badly.
-- **"What would you add for a production version?"** — real labeled
-  data instead of synthetic (the honest accuracy ceiling would almost
-  certainly drop), a proper held-out calibration set if probability
-  estimates need to be trustworthy (not just argmax), and — the
-  originally planned direction — a fine-tuned transformer, which
-  would likely help most on messier real-world text where TF-IDF's
-  bag-of-words assumption breaks down (typos, paraphrasing, sarcasm)
-  in ways this clean synthetic data doesn't exercise.
 
 ## Repo layout
 
